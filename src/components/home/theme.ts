@@ -12,8 +12,8 @@ export const CONTACT = {
   phoneDisplay: '+91 81231 66528',
   phoneHref: 'tel:+918123166528',
   email: 'hello@cozyretreat.com',
-  instagramHandle: 'wings_resort',
-  instagramUrl: 'https://www.instagram.com/wings_resort/',
+  instagramHandle: 'Loftystay',
+  instagramUrl: 'https://www.instagram.com/lofty.stay?evlk=MWk2ZWNtZHFic3NrYw==',
   address: 'No:4/297, Selas Road, Palada, Ketti, Udagamandalam, Ooty - 643001',
   mapsUrl:
     'https://maps.google.com/?q=No:4/297,+Selas+Road,+Palada,+Ketti,+Udagamandalam,+Ooty-643001,+Tamil+Nadu',

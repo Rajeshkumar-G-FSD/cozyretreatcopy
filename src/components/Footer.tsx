@@ -143,8 +143,8 @@ export const Footer: React.FC<{ onOpenConsultation: () => void }> = ({ onOpenCon
               </a>
             </li>
             <li>
-              <a href="https://www.instagram.com/wings_resort/" target="_blank" rel="noreferrer" className="text-[#504539] hover:text-[#5e6540] transition-colors">
-                Instagram @wings_resort
+              <a href="https://www.instagram.com/lofty.stay?evlk=MWk2ZWNtZHFic3NrYw==" target="_blank" rel="noreferrer" className="text-[#504539] hover:text-[#5e6540] transition-colors">
+                Instagram @Loftystay
               </a>
             </li>
           </ul>
