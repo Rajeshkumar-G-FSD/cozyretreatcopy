@@ -8,22 +8,39 @@ export const COLORS = {
   mist: '#DBE2DD',
 };
 
+// Primary number is also the WhatsApp line; the other two are call-only.
+export const PHONES = [
+  { display: '96262 68231', href: 'tel:+919626268231', primary: true },
+  { display: '96553 26368', href: 'tel:+919655326368', primary: false },
+  { display: '80565 48553', href: 'tel:+918056548553', primary: false },
+];
+
+export const WHATSAPP_NUMBER = '919626268231';
+export const whatsappLink = (text?: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
 export const CONTACT = {
-  phoneDisplay: '+91 81231 66528',
-  phoneHref: 'tel:+918123166528',
+  phoneDisplay: PHONES[0].display,
+  phoneHref: PHONES[0].href,
   email: 'hello@cozyretreat.com',
   instagramHandle: 'Loftystay',
   instagramUrl: 'https://www.instagram.com/lofty.stay?evlk=MWk2ZWNtZHFic3NrYw==',
-  address: 'No:4/297, Selas Road, Palada, Ketti, Udagamandalam, Ooty - 643001',
-  mapsUrl:
-    'https://maps.google.com/?q=No:4/297,+Selas+Road,+Palada,+Ketti,+Udagamandalam,+Ooty-643001,+Tamil+Nadu',
 };
 
+export const CAMPFIRE = {
+  price: '₹1,499',
+  note: 'Per campfire. You can split it or share the cost with another group.',
+};
+
+// Hash routes: '#retreat-inn' etc. open a page; other hashes scroll on the home page.
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Accommodation', href: '#accommodation' },
-  { label: 'Explore Ooty', href: '#place-to-be' },
-  { label: 'Gallery', href: '#instagram' },
+  { label: 'Retreat Inn', href: '#retreat-inn' },
+  { label: 'Retreat', href: '#retreat' },
+  { label: 'Food Menu', href: '#menu' },
+  { label: 'Travels', href: '#travels' },
+  { label: 'Trekking', href: '#trekking' },
+  { label: 'Manpower', href: '#manpower' },
   { label: 'Contact', href: '#contact' },
 ];
 

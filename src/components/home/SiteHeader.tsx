@@ -1,7 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { CONTACT, NAV_LINKS } from './theme';
-import { PillButton } from './PillButton';
+import { CONTACT, NAV_LINKS, whatsappLink } from './theme';
+import { WhatsAppIcon } from './WhatsAppIcon';
+
+const WaButton: React.FC = () => (
+  <a
+    href={whatsappLink()}
+    target="_blank"
+    rel="noreferrer"
+    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2 text-[15px] font-medium text-white hover:bg-[#1ebe5a] whitespace-nowrap"
+  >
+    <WhatsAppIcon /> {CONTACT.phoneDisplay}
+  </a>
+);
 
 export const SiteHeader: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -26,19 +37,17 @@ export const SiteHeader: React.FC = () => {
           <span className="font-display text-white text-2xl leading-none hidden sm:block">Cozy Retreat</span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-6">
           {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="font-body text-[16px] text-white hover:opacity-80 transition-opacity">
+            <a key={l.href} href={l.href} className="font-body text-[15px] text-white hover:opacity-80 transition-opacity whitespace-nowrap">
               {l.label}
             </a>
           ))}
-          <PillButton href={CONTACT.phoneHref} variant="solid" className="!tracking-normal !px-6 !py-2">
-            {CONTACT.phoneDisplay}
-          </PillButton>
+          <WaButton />
         </nav>
 
         <button
-          className="lg:hidden text-white p-2"
+          className="xl:hidden text-white p-2"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
@@ -47,15 +56,13 @@ export const SiteHeader: React.FC = () => {
       </div>
 
       {open && (
-        <nav className="lg:hidden px-6 pb-8 pt-2 flex flex-col items-center gap-5">
+        <nav className="xl:hidden px-6 pb-8 pt-2 flex flex-col items-center gap-5">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-body text-lg text-white">
               {l.label}
             </a>
           ))}
-          <PillButton href={CONTACT.phoneHref} variant="solid" className="!tracking-normal !py-2">
-            {CONTACT.phoneDisplay}
-          </PillButton>
+          <WaButton />
         </nav>
       )}
     </header>

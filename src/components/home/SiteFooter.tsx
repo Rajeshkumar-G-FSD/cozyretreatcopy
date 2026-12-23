@@ -1,11 +1,16 @@
 import React from 'react';
 import { Instagram, MapPin } from 'lucide-react';
-import { CONTACT } from './theme';
+import { CONTACT, PHONES, whatsappLink } from './theme';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { PROPERTIES } from '../stays/properties';
 
 const LINKS = [
-  { label: 'Accommodation', href: '#accommodation' },
-  { label: 'About us', href: '#place-to-be' },
-  { label: 'Contact us', href: '#contact' },
+  { label: 'Retreat Inn', href: '#retreat-inn' },
+  { label: 'Retreat', href: '#retreat' },
+  { label: 'Food Menu', href: '#menu' },
+  { label: 'Travels', href: '#travels' },
+  { label: 'Trekking', href: '#trekking' },
+  { label: 'Manpower', href: '#manpower' },
 ];
 
 export const SiteFooter: React.FC = () => (
@@ -15,18 +20,37 @@ export const SiteFooter: React.FC = () => (
         <a href={`mailto:${CONTACT.email}`} className="block font-body text-[14px] leading-[1.8] hover:opacity-80">
           {CONTACT.email}
         </a>
-        <a href={CONTACT.phoneHref} className="block font-body text-[14px] leading-[1.8] hover:opacity-80">
-          {CONTACT.phoneDisplay}
-        </a>
-        <a
-          href={CONTACT.mapsUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-start justify-center md:justify-start gap-2 font-body text-[14px] leading-[1.8] hover:opacity-80"
-        >
-          <MapPin className="w-4 h-4 mt-1 shrink-0" />
-          <span>{CONTACT.address}</span>
-        </a>
+        {PHONES.map((p) =>
+          p.primary ? (
+            <a
+              key={p.href}
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center md:justify-start gap-2 font-body text-[14px] leading-[1.8] hover:opacity-80"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" /> {p.display} (primary, WhatsApp)
+            </a>
+          ) : (
+            <a key={p.href} href={p.href} className="block font-body text-[14px] leading-[1.8] hover:opacity-80">
+              {p.display}
+            </a>
+          ),
+        )}
+        {PROPERTIES.map((p) => (
+          <a
+            key={p.slug}
+            href={p.mapLink}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-start justify-center md:justify-start gap-2 font-body text-[14px] leading-[1.8] hover:opacity-80"
+          >
+            <MapPin className="w-4 h-4 mt-1 shrink-0" />
+            <span>
+              <strong className="font-medium">{p.name}:</strong> {p.address}
+            </span>
+          </a>
+        ))}
         <a
           href={CONTACT.instagramUrl}
           target="_blank"
